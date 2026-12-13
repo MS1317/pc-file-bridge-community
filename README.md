@@ -11,6 +11,20 @@ Give Claude, ChatGPT and other MCP clients controlled access to folders you choo
 > [!WARNING]
 > Terminal commands run as your user account and are **not sandboxed**. Enable them only for clients you trust. Never expose ports 4777 or 4778 to a network.
 
+## New to this? Start here
+
+**What it is:** a small program that runs on your PC. It lets an AI assistant like ChatGPT or Claude open and change files, but only in folders you pick. Nothing changes until you switch edits on, and every change can be undone.
+
+**What you need:** a Windows 10 or 11 PC, about 15 minutes, and a terminal (search for "PowerShell" in the Start menu). Install the three tools below once. These commands use `winget`, which comes with Windows:
+
+```powershell
+winget install Git.Git
+winget install OpenJS.NodeJS.LTS
+npm install -g pnpm@9
+```
+
+Close and reopen PowerShell after installing, then follow the [Quick start](#quick-start). To use it from ChatGPT you also need a free [Tailscale](https://tailscale.com) account so ChatGPT can reach your PC. See [Connect ChatGPT](docs/CLIENT_CONNECTIONS.md#chatgpt).
+
 ## Requirements
 
 | | |
@@ -163,8 +177,9 @@ Your `data/` folder is kept. Read the [changelog](CHANGELOG.md) first. To uninst
 | `Blocked by default security rules` | The file is on the always-blocked list. This cannot be overridden. |
 | Client gets `401` | Wrong MCP token, or it was rotated without restarting the bridge. `pnpm token:mcp` |
 | MCP health says `degraded` | The Bridge API is down. Check the terminal, or `data/bridge.log` if you use autostart. |
-| `Tailscale already publishes another app on HTTPS port` | Set `TAILSCALE_HTTPS_PORT` to `8443` or `10000` for both `on` and `off`. |
+| `Tailscale already publishes another app on HTTPS port` | Set `TAILSCALE_HTTPS_PORT` to `8443` or `10000` for both `on` and `off`. ChatGPT may not reach those ports, so for ChatGPT free port 443 instead. |
 | Funnel URL does not answer | `pnpm tunnel:tailscale:status`. Funnel must be enabled for your tailnet and the bridge must be running. |
+| ChatGPT says `Couldn't reach the MCP server` | Check that the bridge is running (`pnpm preflight:mcp`), that Funnel publishes port 443 (`pnpm tunnel:tailscale:status`, or run `pnpm tunnel:tailscale` again), and that the URL has no port number and ends in `/mcp/YOUR_MCP_TOKEN`. See [ChatGPT](docs/CLIENT_CONNECTIONS.md#if-chatgpt-says-couldnt-reach-the-mcp-server). |
 
 ## Experimental: relay and GPT Actions
 
