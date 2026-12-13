@@ -11,19 +11,7 @@ Give Claude, ChatGPT and other MCP clients controlled access to folders you choo
 > [!WARNING]
 > Terminal commands run as your user account and are **not sandboxed**. Enable them only for clients you trust. Never expose ports 4777 or 4778 to a network.
 
-## New to this? Start here
-
-**What it is:** a small program that runs on your PC. It lets an AI assistant like ChatGPT or Claude open and change files, but only in folders you pick. Nothing changes until you switch edits on, and every change can be undone.
-
-**What you need:** a Windows 10 or 11 PC, about 15 minutes, and a terminal (search for "PowerShell" in the Start menu). Install the three tools below once. These commands use `winget`, which comes with Windows:
-
-```powershell
-winget install Git.Git
-winget install OpenJS.NodeJS.LTS
-npm install -g pnpm@9
-```
-
-Close and reopen PowerShell after installing, then follow the [Quick start](#quick-start). To use it from ChatGPT you also need a free [Tailscale](https://tailscale.com) account so ChatGPT can reach your PC. See [Connect ChatGPT](docs/CLIENT_CONNECTIONS.md#chatgpt).
+> **New here?** Follow the [step-by-step setup guide](docs/SETUP_GUIDE.md) to connect ChatGPT to a folder on your Windows PC in about 20 minutes.
 
 ## Requirements
 

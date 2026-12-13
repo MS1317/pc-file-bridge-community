@@ -51,6 +51,8 @@ Claude connects from Anthropic's servers, so it needs [remote access](#remote-ac
 
 ## ChatGPT
 
+First time? The [setup guide](SETUP_GUIDE.md) walks through every step.
+
 ChatGPT also connects from the internet, so it needs [remote access](#remote-access). In ChatGPT's settings, turn on developer mode, then add a custom MCP connector with:
 
 | Field | Value |
