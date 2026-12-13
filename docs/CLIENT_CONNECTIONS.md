@@ -61,7 +61,7 @@ ChatGPT also connects from the internet, so it needs [remote access](#remote-acc
 | Server URL | `https://YOUR_HOST/mcp/YOUR_MCP_TOKEN` |
 
 - **The token goes in the URL.** ChatGPT cannot send the `Authorization` header, so a URL ending in plain `/mcp` will not work.
-- **Use port 443.** The URL should have no port number, like `https://your-pc.your-tailnet.ts.net/mcp/YOUR_MCP_TOKEN`. In our testing ChatGPT could not reach the same server on Tailscale ports 8443 or 10000.
+- **Use port 443.** The URL should have no port number, like `https://your-pc.your-tailnet.ts.net/mcp/YOUR_MCP_TOKEN`. ChatGPT may not reach the server on Tailscale ports 8443 or 10000.
 - Menu names change. In recent versions the form's button reads **Create as a plugin**.
 
 Availability depends on your ChatGPT plan and region. More in [MCP_DEVELOPER_MODE.md](MCP_DEVELOPER_MODE.md).
